@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Calculator Section -->
+        <section class="calculator-section">
+            <div class="calc-card">
+                <form id="gradeForm">
+                    <!-- Student Name Only -->
+                    <div class="info-row">
+                        <div class="input-box full-width">
+                            <label><i class="fas fa-user"></i> Student Name</label>
+                            <input type="text" id="studentName" placeholder="Enter student name" required>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Grade Components -->
+                    <div class="grade-row">
+                        <div class="grade-box" data-type="quiz" data-weight="20">
+                            <label>Quiz <span class="weight">20%</span></label>
+                            <input type="number" id="quiz" min="0" max="100" step="0.01" placeholder="Score">
+                            <div class="contrib">0.00%</div>
+                        </div>
+
+                        <div class="grade-box" data-type="lab" data-weight="30">
+                            <label>Laboratory <span class="weight">30%</span></label>
+                            <input type="number" id="lab" min="0" max="100" step="0.01" placeholder="Score">
+                            <div class="contrib">0.00%</div>
+                        </div>
+
+                        <div class="grade-box" data-type="assignment" data-weight="10">
+                            <label>Assignment <span class="weight">10%</span></label>
+                            <input type="number" id="assignment" min="0" max="100" step="0.01" placeholder="Score">
+                            <div class="contrib">0.00%</div>
+                        </div>
+
+                        <div class="grade-box" data-type="attendance" data-weight="10">
+                            <label>Attendance <span class="weight">10%</span></label>
+                            <input type="number" id="attendance" min="0" max="100" step="0.01" placeholder="Score">
+                            <div class="contrib">0.00%</div>
+                        </div>
+
+                        <div class="grade-box major-exam" data-type="major" data-weight="30">
+                            <label>Major Exam <span class="weight">30%</span></label>
+                            <input type="number" id="majorExam" min="0" max="100" step="0.01" placeholder="Score">
+                            <div class="contrib">0.00%</div>
+                        </div>
+                    </div>
+
+                    <div class="calc-buttons">
+                        <button type="submit" class="calc-btn">
+                            <i class="fas fa-calculator"></i> Calculate Average
+                        </button>
+                        <button type="button" id="resetBtn" class="reset-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Results -->
+                <div id="resultBox" class="result-box hidden">
+                    <div class="final-result">
+                        <h3 id="resultStudent"></h3>
+                        <div class="score-display">
+                            <span id="finalScore" class="big-score"></span>
+                            <span id="gradeLetter"></span>
+                        </div>
+                        <div id="breakdownSummary" class="breakdown-summary"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="saveBtn" class="save-btn">
+                            <i class="fas fa-save"></i> Save Result
+                        </button>
+                        <button id="newCalcBtn" class="new-btn">
+                            <i class="fas fa-plus"></i> New Calculation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Results -->
+        <section class="results-section">
+            <div class="results-card">
+                <div class="results-header">
+                    <h3><i class="fas fa-list"></i> Calculation History</h3>
+                    <button id="clearAllBtn" class="clear-btn">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                </div>
+                <div id="resultsList" class="results-list">
+                    <div class="empty-state">
+                        <i class="fas fa-calculator"></i>
+                        <p>Enter scores and calculate to see results here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
